@@ -12,7 +12,7 @@ while True:
         "\nGoal: "
     )
 
-    if goal == "exit":
+    if goal == "exit": 
         break
 
     result = graph.invoke(

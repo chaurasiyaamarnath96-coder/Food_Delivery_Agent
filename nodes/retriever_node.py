@@ -1,3 +1,4 @@
+from rag import reranker
 from rag.retriever import (
     retriever
 )
@@ -7,12 +8,14 @@ def retrieve_context(state):
     start = time.time()
 
     question = (
-        state["messages"][-1]
-        .content
+        state["rewritten_query"]
     )
 
     docs = retriever.invoke(
         question
+    )
+    docs = reranker.invoke(
+        question,docs
     )
     print(f"Retrieval Time: {time.time()-start:.2f}")
 
