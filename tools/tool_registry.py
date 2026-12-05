@@ -3,11 +3,11 @@ from tools.menu_tool import(
     get_menu,
     
 )
-from tools.price_tool import get_price
-from tools.availability_tool import is_item_available
+#from tools.price_tool import get_price
+from tools.budget_tool import calculate_budget
 
 TOOLS = [
-    get_price,
+    
     get_menu,
-    is_item_available
+    calculate_budget
 ]

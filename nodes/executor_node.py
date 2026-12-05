@@ -1,32 +1,61 @@
-from llms.ollama_model import (
-    llm
-
-)
+from llms.ollama_model import llm
 from langchain_core.messages import (
     AIMessage
 )
-from utils.logger import log_state
+
 
 def executor(state):
-    log_state("executer",state)
-    plan = state["plan"]
+
+    question = (
+        state["messages"][-1].content
+    )
+
+    profile = (
+        state["user_profile"]
+    )
+
+    context = (
+        state["context"]
+    )
+
+    plan = (
+        state["plan"]
+    )
 
     prompt = f"""
-Execute this plan.
+Execute the task.
+
+User Profile:
+
+{profile}
+
+Retrieved Context:
+
+{context}
 
 Plan:
+
 {plan}
 
-Provide final answer.
+User Request:
 
+{question}
 
+Generate final answer.
 """
-    response = llm.invoke(prompt)
+
+    response = llm.invoke(
+        prompt
+    )
 
     return {
-        "result": response.content,
-        "messages": [AIMessage(
-            content=response.content
-        )]
-        
+
+        "final_answer":
+            response.content,
+
+        "messages": [
+            AIMessage(
+                content=response.content
+            )
+        ]
     }
